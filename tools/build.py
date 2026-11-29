@@ -413,7 +413,7 @@ def emdash(doc):  # double hyphens in visible text become em dashes (scripts, st
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r'\s*(?<![-!<])--(?![->])\s*', '\u2014', parts[i])
     return ''.join(parts)
-GA_ID = ''  # Google Analytics 4 Measurement ID (G-...), added once David sends it
+GA_ID = 'G-7DKQCSWTY2'  # Google Analytics 4 Measurement ID (G-...), added once David sends it
 TRACKING = ('<script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/245175322.js"></script>'  # HubSpot tracking (WRG portal)
             + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else ''))
 def page(path, title, body, desc='', image='', home=False, redirect='', head='', bare=False):
