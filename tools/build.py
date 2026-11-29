@@ -413,6 +413,9 @@ def emdash(doc):  # double hyphens in visible text become em dashes (scripts, st
     for i in range(0, len(parts), 2):
         parts[i] = re.sub(r'\s*(?<![-!<])--(?![->])\s*', '\u2014', parts[i])
     return ''.join(parts)
+GA_ID = ''  # Google Analytics 4 Measurement ID (G-...), added once David sends it
+TRACKING = ('<script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/245175322.js"></script>'  # HubSpot tracking (WRG portal)
+            + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else ''))
 def page(path, title, body, desc='', image='', home=False, redirect='', head='', bare=False):
     full = 'David Joannes | Missiologist, Author, and Founder of Within Reach Global' if home else f'{title} | David Joannes'
     nav = ''.join(f'<a href="{u if u.startswith("http") else B + u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + (' aria-current="page"' if path.startswith(u) else '') + f'>{n}</a>' for n, u in NAV)
@@ -472,6 +475,7 @@ def page(path, title, body, desc='', image='', home=False, redirect='', head='',
 </footer>
 <script>(function(){{var b=document.querySelector('.burger'),n=document.getElementById('mainnav');if(!b||!n)return;b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}});function c(){{n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false')}}n.addEventListener('click',function(e){{if(e.target.closest('a'))c()}});document.addEventListener('click',function(e){{if(n.classList.contains('open')&&!e.target.closest('.hdr'))c()}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c()}})}})();</script>
 <script src="{B}/assets/pulse.js?v={VER}" data-base="{B}" defer></script>
+{TRACKING}
 <script>document.addEventListener('error',function(e){{var t=e.target;if(t.tagName==='IMG'){{var p=t.closest('.im');if(p)p.classList.add('noimg');t.remove()}}}},true);</script>
 </body>
 </html>'''
