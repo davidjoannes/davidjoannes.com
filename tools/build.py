@@ -407,7 +407,7 @@ IC = {'Instagram': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" 
 SOCIAL_ICONS = ''.join(f'<a href="{u}" aria-label="{n}" title="{n}">{IC[n]}</a>' for n, u in SOCIAL)
 WRITTEN = []
 VER = datetime.datetime.now().strftime('%m%d%H%M')
-SHARE_IMG = [('/about/', 'about'), ('/books/', 'books'), ('/missionspulse/', 'podcast'), ('/blog/', 'blog'), ('/resources/', 'resources'), ('/donate/', 'give'), ('/instagram/', 'instagram')]
+SHARE_IMG = [('/about/', 'about'), ('/books/', 'books'), ('/missionspulse/', 'podcast'), ('/blog/', 'blog'), ('/resources/', 'resources'), ('/donate/', 'give-family'), ('/instagram/', 'instagram')]
 def emdash(doc):  # double hyphens in visible text become em dashes (scripts, styles, comments, and tags are left alone)
     parts = re.split(r'(<script.*?</script>|<style.*?</style>|<!--.*?-->|<[^>]+>)', doc, flags=re.S)
     for i in range(0, len(parts), 2):
