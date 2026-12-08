@@ -624,3 +624,5 @@ body:has(.lkp){background:var(--ink)}
 .hm-cap{display:flex;align-items:center;gap:6px;margin:8px 2px 0!important;font:600 12.5px/1.4 var(--sans)!important;color:#5b6576!important}
 .hm-cap svg{color:#D12B1F;flex:none}
 @media(prefers-reduced-motion:reduce){.h-map{transition:none}.hm-pulse{animation:none}}
+
+.kids .tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}.kids .tile img{margin:8px auto 0}.kids .tile .btn{margin-top:16px;white-space:nowrap}
