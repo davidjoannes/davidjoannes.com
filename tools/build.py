@@ -687,7 +687,25 @@ QUOTES_ADD2 = {  # added Dec 2026: from David's research library (sources noted)
         ('Walk independently of self, and straight to God. What is anything, when you think of Eternity, except a means to get there; so laugh at everything, and go on in God’s name.', 'Blanche Pigott, I. Lilias Trotter, Founder of the Algiers Mission Band'),
         ('Turn full your soul’s vision to Jesus, and look and look at Him, and a strange dimness will come over all that is apart from Him.', 'Lilias Trotter, Focussed'),
         ('Such a cold, dark world it is to the God Who “so loved” it, that nothing but love will meet His longing!', 'Lilias Trotter, Smouldering Fires'),
-        ('Not mere pity for dead souls, but a passion for the glory of God, is what we need to hold us on to victory.', 'Quoted in Amy Carmichael, Things as They Are')],
+        ('Not mere pity for dead souls, but a passion for the glory of God, is what we need to hold us on to victory.', 'Quoted in Amy Carmichael, Things as They Are'),
+        ('Holiness, not safety, is the end of our calling.', 'Lilias Trotter, Parables of the Cross'),
+        ('We can do without anything while we have God.', 'Lilias Trotter, Parables of the Cross'),
+        ('It is loss to keep when God says ‘give.’', 'Lilias Trotter, Parables of the Cross'),
+        ('Death means a loosened grasp, loosened beyond all power of grasping again.', 'Lilias Trotter, Parables of the Cross'),
+        ('Have faith, like the flowers, to let the old things go.', 'Lilias Trotter, Parables of the Cross'),
+        ('God only knows the endless possibilities that lie folded in each one of us!', 'Lilias Trotter, Parables of the Cross'),
+        ('All that God wants from man is opportunity.', 'Lilias Trotter, Parables of the Christ-Life'),
+        ('He needs us, every one of us, as if there were no other besides.', 'Lilias Trotter, Parables of the Christ-Life'),
+        ('Gathered up, focussed lives, intent on one aim, Christ, these are the lives on which God can concentrate blessedness.', 'Lilias Trotter, Focussed'),
+        ('Exhaust the human possibilities of a situation and then trust God to do what is humanly impossible.', 'Lilias Trotter, diary, December 1900'),
+        ('Obedience is the atmosphere of God’s revealings.', 'Lilias Trotter, diary, April 26, 1907'),
+        ('Believe in the darkness what you have seen in the light.', 'Lilias Trotter, diary, August 1, 1901'),
+        ('Faith is the link which joins our uttermost weakness to God’s almighty strength.', 'Lilias Trotter, diary, July 10, 1896'),
+        ('One learns as one goes on, not to fear the detours by which God leads on.', 'Lilias Trotter, diary, July 18, 1927'),
+        ('We love to see the impossible done. And so does God.', 'Lilias Trotter, diary, May 2, 1899'),
+        ('Oh we are slow to see that it is only our weakness that He needs!', 'Lilias Trotter, diary, April 7, 1904'),
+        ('Such a day of small things still, but on God’s terms, and that is enough.', 'Lilias Trotter, diary, January 1, 1902'),
+        ('I am beginning to see that it is out of a low place that one can best believe.', 'Lilias Trotter, diary')],
     'Carmichael, Amy': [
         ('God give us a pure passion of love that knows nothing of hesitation and grudging, and measuring, nothing of compromise!', 'Amy Carmichael, Lotus Buds'),
         ('We must remember that it was not by interceding for the world in glory that Jesus saved it.', 'Amy Carmichael, Things as They Are'),
@@ -736,10 +754,14 @@ QUOTES_ADD2 = {  # added Dec 2026: from David's research library (sources noted)
     'Aylward, Gladys': [
         ('O God, here’s my Bible. Here’s my money. Here’s me. Use me, God.', '')],
     'Elliot, Jim': [
+        ('Father, make of me a crisis man. Bring those I contact to decision.', 'Jim Elliot, journal, summer 1948, in Elisabeth Elliot, Shadow of the Almighty'),
         ('Wherever you are, be all there. Live to the hilt every situation you believe to be the will of God.', '')],
     'Elliot, Elizabeth': [
+        ('I have one desire now: to live a life of reckless abandon for the Lord, putting all my energy and strength into it.', ''),
         ('The will of God is never exactly what you expect it to be. It may seem to be much worse, but in the end it’s going to be a lot better and a lot bigger.', '')],
     'Roseveare, Helen': [
+        ('The privilege is greater than the price.', ''),
+        ('Let Him take you and mould you as He will; all the rest will take its rightful place.', ''),
         ('Can you thank Me for trusting you with this experience, even if I never tell you why?', '')],
     'Pullinger, Jackie': [
         ('God wants us to have soft hearts and hard feet.', '')],
