@@ -76,6 +76,7 @@ def fetch():
         title = html.unescape((it.findtext('title') or '').strip())
         link = (it.findtext('link') or '').strip().split('?')[0].rstrip('/')
         if not title or '/missions-pulse/' not in link: continue
+        if link.endswith('/122jamieradtke'): title = re.sub(r'^#121\b', '#122', title)   # WRG post is mislabeled #121
         try: date = email.utils.parsedate_to_datetime(it.findtext('pubDate') or '').strftime('%Y-%m-%d')
         except Exception: date = ''
         body = it.findtext('{http://purl.org/rss/1.0/modules/content/}encoded') or it.findtext('description') or ''
