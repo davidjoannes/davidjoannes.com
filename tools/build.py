@@ -665,6 +665,109 @@ QUOTES_ADD = {  # added Nov 2026: widely attributed quotes from missionaries
     'Mills, Samuel J.': [('We can do it if we will.', 'Samuel J. Mills, 1783-1818, at the Haystack Prayer Meeting, 1806')],
     'Trotter, Lilias': [('Take the very hardest thing in your life, the place of difficulty, outward or inward, and expect God to triumph gloriously in that very spot.', 'Lilias Trotter, 1853-1928, Missionary to Algeria')],
 }
+QUOTES_ADD2 = {  # added Dec 2026: from David's research library (sources noted) and widely quoted missionary sayings
+    'Taylor, J. Hudson': [
+        ('All God’s giants have been weak men, who did great things for God because they reckoned on His being with them.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('There is no time so profitably spent as the early hour given to Jesus only.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('Satan may build a hedge about us and fence us in and hinder our movements, but he cannot roof us in and prevent our looking up.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('If there was more true abiding in Christ, there would be less selfish abiding at home.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('Perhaps, if there were more of that intense distress for souls that leads to tears, we should more frequently see the results we desire.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('It is in carrying the Gospel throughout the world, in manifesting it at home and abroad, that we shall realize and learn to know God.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('The best evidence of Christianity is a Christ-like life.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('No mightier power has been entrusted to us than that true sympathy which identifies itself with those whom it seeks to benefit; it carries the heart captive.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('Now, my need is great and urgent; God is greater and more near; and because He is and is what He is, all will be, must be well.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('Not infrequently our God brings His people into difficulties on purpose that they may come to know Him as they could not otherwise do.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('If the storm come, let us bow to it, but hold on to our anchor. If we cannot make much headway, let us try to hold on, and in time wind and tide will change. God may try us; He will not fail us.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('When all is in His hand all will be safe, all will be wisely dealt with, all will be done, and well done.', 'Hudson Taylor’s Choice Sayings (China Inland Mission)'),
+        ('I often think that God must have been looking for someone small enough and weak enough for Him to use, and that He found me.', 'Dr. and Mrs. Howard Taylor, Hudson Taylor’s Spiritual Secret'),
+        ('God, even my God, was a living, bright Reality; and all I had to do was joyful service.', 'J. Hudson Taylor, A Retrospect')],
+    'Trotter, Lilias': [
+        ('If only one had twenty lives! But I suppose that to have the power of God concentrated on one would be better still.', 'Blanche Pigott, I. Lilias Trotter, Founder of the Algiers Mission Band'),
+        ('Long ago, in the past, it was a joy to think that God needed one. Now it is a far deeper joy to feel and see that He does not need one, that He has it all in hand.', 'Blanche Pigott, I. Lilias Trotter, Founder of the Algiers Mission Band'),
+        ('Walk independently of self, and straight to God. What is anything, when you think of Eternity, except a means to get there; so laugh at everything, and go on in God’s name.', 'Blanche Pigott, I. Lilias Trotter, Founder of the Algiers Mission Band'),
+        ('Turn full your soul’s vision to Jesus, and look and look at Him, and a strange dimness will come over all that is apart from Him.', 'Lilias Trotter, Focussed'),
+        ('Such a cold, dark world it is to the God Who “so loved” it, that nothing but love will meet His longing!', 'Lilias Trotter, Smouldering Fires'),
+        ('Not mere pity for dead souls, but a passion for the glory of God, is what we need to hold us on to victory.', 'Quoted in Amy Carmichael, Things as They Are')],
+    'Carmichael, Amy': [
+        ('God give us a pure passion of love that knows nothing of hesitation and grudging, and measuring, nothing of compromise!', 'Amy Carmichael, Lotus Buds'),
+        ('We must remember that it was not by interceding for the world in glory that Jesus saved it.', 'Amy Carmichael, Things as They Are'),
+        ('To the missionary the Gleam is the joy set before him, the glory of his Master in the winning of souls.', 'Amy Carmichael, Overweights of Joy'),
+        ('Can he have followed far who has no wound nor scar?', 'Amy Carmichael, “Hast Thou No Scar?”')],
+    'Martyn, Henry': [
+        ('If I live to complete the Persian New Testament, my life after that will be of less importance. But whether life or death be mine, may Christ be glorified in me.', 'Henry Martyn, journal, January 1, 1812'),
+        ('No work so sweet as that of praying and living wholly to the service of God.', 'John Sargent, A Memoir of the Rev. Henry Martyn'),
+        ('I sat in the orchard, and thought, with sweet comfort and peace, of my God; in solitude my company, my friend, and comforter.', 'Henry Martyn, last journal entry, October 6, 1812')],
+    'Judson, Adoniram': [
+        ('If they ask what prospect of ultimate success there is, tell them as much as that there is an almighty and faithful God who will perform his promises.', 'Adoniram Judson, letter to Luther Rice, in The Judson Centennial 1814-1914')],
+    'Carey, William': [
+        ('The world appears little, the promises great, and God an all-sufficient portion.', 'William Carey, journal, in J. B. Myers, William Carey')],
+    'Fraser, James O.': [
+        ('Just as a plant may die for lack of watering, so may a genuine work of God die and rot for lack of prayer.', 'Mrs. Howard Taylor, Behind the Ranges'),
+        ('God gives us the ground in answer to the prayer of faith, but not the harvest. That must be worked for in cooperation with Him.', 'Mrs. Howard Taylor, Behind the Ranges'),
+        ('Here then we see God’s way of success in our work, whatever it may be: a trinity of prayer, faith, and patience.', 'Mrs. Howard Taylor, Behind the Ranges')],
+    'Kuhn, Isobel': [
+        ('Times like this are when we just have to bare our face to the tempest and go on without seeing clearly, without understanding, without anything but naked faith.', 'Isobel Kuhn, letter to Roxie Fraser, 1938')],
+    'Studd, C.T.': [
+        ('Those pleasures were as nothing compared to the joy that the saving of one soul gave me.', 'In Lands Afar'),
+        ('Where saints and angels desire, but are unable to tread, fools for Christ’s sake have liberty to rush in. Christ rejects not fools, nor weak, nor ciphers. Someone must begin.', 'C. T. Studd, Christ’s Etceteras')],
+    'Gilmour, James': [
+        ('He was in the world to manifest God; we are in the world to manifest Christ.', 'James Gilmour of Mongolia: His Diaries, Letters, and Reports')],
+    'Falconer, Ion Keith': [
+        ('While vast continents are shrouded in almost utter darkness, and hundreds of millions suffer the horrors of heathenism or Islam, the burden of proof lies upon you to show that the circumstances in which God has placed you were meant by Him to keep you out of the foreign mission field.', 'Arthur T. Pierson, Sketch of the Life of the Hon. Ion Keith-Falconer')],
+    'Cary, Lott': [
+        ('I am an African, and in this country, however meritorious my conduct, and respectable my character, I cannot receive the credit due to either. I wish to go to a country where I shall be estimated by my merits, not by my complexion.', 'Ralph Gurley, Life of Jehudi Ashmun')],
+    'Fearing, Maria': [
+        ('If a person is not fully consecrated to the Lord heart, soul and body, Africa is not the place for them.', '')],
+    'Liddell, Eric': [
+        ('Take obedience with you into your time of prayer and meditation, for you will know as much of God, and only as much of God, as you are willing to put into practice.', 'Eric Liddell, The Disciplines of the Christian Life')],
+    'Morrison, Robert': [
+        ('I have served my generation, and must, the Lord knows when, fall asleep.', 'Memoirs of the Life and Labours of Robert Morrison')],
+    'Von Zinzendorf, Nicolaus Ludwig': [
+        ('Our home will be wherever the most real service is to be done for the Saviour.', 'Transactions of the Moravian Historical Society')],
+    'Eliot, John': [
+        ('My understanding leaves me, my memory fails me, my utterance fails me, but I thank God my charity holds out still.', 'John Eliot, letter to Robert Boyle')],
+    'Brainerd, David': [
+        ('I love to be alone in my cottage, where I can spend much time in prayer.', 'E. M. Bounds, Power Through Prayer')],
+    'Singh, Sundar': [
+        ('From Thee I ask not for the world or its treasures, nor yet for heaven even make request, but Thee alone do I desire and long for, and where Thou art there is Heaven.', 'Sadhu Sundar Singh, At the Master’s Feet'),
+        ('We cannot alter the will of God, but the man of prayer can discover the will of God with regard to himself.', 'Sadhu Sundar Singh, At the Master’s Feet')],
+    'Slessor, Mary': [
+        ('Why should I fear? I am on a royal mission. I am in the service of the King of kings.', '')],
+    'Aylward, Gladys': [
+        ('O God, here’s my Bible. Here’s my money. Here’s me. Use me, God.', '')],
+    'Elliot, Jim': [
+        ('Wherever you are, be all there. Live to the hilt every situation you believe to be the will of God.', '')],
+    'Elliot, Elizabeth': [
+        ('The will of God is never exactly what you expect it to be. It may seem to be much worse, but in the end it’s going to be a lot better and a lot bigger.', '')],
+    'Roseveare, Helen': [
+        ('Can you thank Me for trusting you with this experience, even if I never tell you why?', '')],
+    'Pullinger, Jackie': [
+        ('God wants us to have soft hearts and hard feet.', '')],
+}
+ATTR2 = {'Taylor, J. Hudson': 'J. Hudson Taylor, 1832-1905, Missionary to China', 'Trotter, Lilias': 'Lilias Trotter, 1853-1928, Missionary to Algeria',
+         'Carmichael, Amy': 'Amy Carmichael, 1867-1951, Missionary to India', 'Martyn, Henry': 'Henry Martyn, 1781-1812, Missionary to India and Persia',
+         'Judson, Adoniram': 'Adoniram Judson, 1788-1850, Missionary to Burma', 'Carey, William': 'William Carey, 1761-1834, Missionary to India',
+         'Fraser, James O.': 'James O. Fraser, 1886-1938, Missionary to the Lisu of China', 'Kuhn, Isobel': 'Isobel Kuhn, 1901-1957, Missionary to China and Thailand',
+         'Studd, C.T.': 'C.T. Studd, 1860-1931, Missionary to China, India, and Africa', 'Gilmour, James': 'James Gilmour, 1843-1891, Missionary to Mongolia',
+         'Falconer, Ion Keith': 'Ion Keith-Falconer, 1856-1887, Missionary to Arabia', 'Cary, Lott': 'Lott Cary, 1780-1828, Missionary to Liberia',
+         'Fearing, Maria': 'Maria Fearing, 1838-1937, Missionary to the Congo', 'Liddell, Eric': 'Eric Liddell, 1902-1945, Missionary to China',
+         'Morrison, Robert': 'Robert Morrison, 1782-1834, Missionary to China', 'Von Zinzendorf, Nicolaus Ludwig': 'Nicolaus Ludwig von Zinzendorf, 1700-1760, Moravian missions leader',
+         'Eliot, John': 'John Eliot, 1604-1690, Missionary to the Algonquin peoples of New England', 'Brainerd, David': 'David Brainerd, 1718-1747, Missionary to North American Indians',
+         'Singh, Sundar': 'Sadhu Sundar Singh, 1889-1929, Missionary to India and Tibet', 'Slessor, Mary': 'Mary Slessor, 1848-1915, Missionary to Calabar, Nigeria',
+         'Aylward, Gladys': 'Gladys Aylward, 1902-1970, Missionary to China', 'Elliot, Jim': 'Jim Elliot, 1927-1956, Missionary to Ecuador',
+         'Elliot, Elizabeth': 'Elisabeth Elliot, 1926-2015, Missionary to Ecuador', 'Roseveare, Helen': 'Helen Roseveare, 1925-2016, Missionary to the Congo',
+         'Pullinger, Jackie': 'Jackie Pullinger, Missionary to Hong Kong'}
+NOT_MISSIONARIES = {'Barrett and Johnson', 'Booth, William', 'Breen, Mike', 'Bresee, P.F.', 'Brunner, Emil', 'Bryant, David', 'Carlisle, Thomas', 'Chambers, Andy',
+    'Chambers, Oswald', 'Chesterton, G.K.', 'Comfort, Ray', 'Davidson, Dave', 'Davis, Roderick', 'Dunagan, Ann', 'Eastman, Dick', 'Edington, J. Howard',
+    'Engstrom, Ted', 'Ewen, J.L.', 'Forsyth, Peter Taylor', 'Gautrey, R. Moffat', 'Green, Keith', 'Grooms, Jordan', 'Gunter, Nina', 'Henry, Carl F.H', 'Ho, Eddy',
+    'Holden, J. Stuart', 'Kim, David', 'Lawlor, Edward', 'Lenhart, Chuck', 'Lewis, C.S.', 'Lorance, Cody', 'Luce, Ron', 'Marsh, F.E.', 'Morley, Pat',
+    'Morrison, J.G.', 'Mott, John R.', 'Murray, Andrew', 'Olson, Gordon', 'Otis, George', 'Palau, Luis', 'Payne, J.D.', 'Penn, William E.', 'Peters, George W.',
+    'Pierson, Arthur T.', 'Piper, John', 'Platt, David', 'Roat, Eleanor', 'Shannon, Robert C.', 'Smith, Oswald J.', 'Smithers, David', 'Speer, Robert',
+    'Spurgeon, Charles H.', 'Stachura, Mike', 'Stewart, James S.', 'Stott, John R.W.', 'Stranz, Wendi', 'Sweet, Len', 'Taylor, Mendell', 'Ten Boom, Corrie',
+    'Tozer, A.W.', 'Von Schleicher, Kurt', 'Wilberforce, William', 'Wilson, George', 'Wurmbrand, Richard'}
+def _qkey(t): return re.sub(r'[^a-z0-9]+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t)).lower()).strip()
+for _n, _qs in QUOTES_ADD2.items():
+    QUOTES_ADD.setdefault(_n, []).extend((t, ATTR2[_n]) for t, _s in _qs)
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 HIST_HOME = '/missions-history-today-what-happened-on-every-day-of-the-year/'
 def hist_entries(b, month):
@@ -791,6 +894,9 @@ SHARE = ('<div class="share"><span>Share this</span><a data-s="fb" href="#">Face
          """<script>(function(){var u=encodeURIComponent(location.href.split('#')[0].split('?')[0]),t=encodeURIComponent(document.title.replace(/ \\| David Joannes$/,'')),L={fb:'https://www.facebook.com/sharer/sharer.php?u='+u,x:'https://twitter.com/intent/tweet?url='+u+'&text='+t,wa:'https://wa.me/?text='+t+'%20'+u,'in':'https://www.linkedin.com/sharing/share-offsite/?url='+u,em:'mailto:?subject='+t+'&body='+u};
 [].forEach.call(document.querySelectorAll('.share [data-s]'),function(a){var k=a.getAttribute('data-s');if(L[k]){a.href=L[k];if(k!='em'){a.target='_blank';a.rel='noopener'}}else a.addEventListener('click',function(){var v=decodeURIComponent(u);(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){a.textContent='Link copied';setTimeout(function(){a.textContent='Copy link'},1800)},function(){prompt('Copy this link',v)})})})})();</script>""")
 QREFS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quote-refs.json')))   # references as cited in The Mind of a Missionary (2nd ed.)
+for _n, _qs in QUOTES_ADD2.items():
+    for _t, _s in _qs:
+        if _s: QREFS[_qkey(_t)[:80]] = _s
 QFIX = {  # wording checked against The Mind of a Missionary (2nd ed.)
     'he is no fool who gives': '“He is no fool who gives what he cannot keep to gain that which he cannot lose.”',
     'god i pray thee light these idle sticks': '“God, I pray, light these idle sticks of my life, and may I burn up for Thee. Consume my life, my God, for it is Thine. I seek not a long life but a full one like Yours, Lord Jesus.”',
@@ -812,7 +918,7 @@ def quotes_page(b):
         if m and len(t) < 60 and t[0] not in '"“':
             cur = (re.sub(r'<[^>]+>', '', m.group(1)).strip(), []); people.append(cur); continue
         if cur: cur[1].append(x.strip())
-    people = [x for x in people if x[0] not in ('Bickle, Mike', 'Anonymous', 'Rankin, Jerry', 'Ravenhill, Leonard')]
+    people = [x for x in people if x[0] not in ('Bickle, Mike', 'Anonymous', 'Rankin, Jerry', 'Ravenhill, Leonard') and x[0] not in NOT_MISSIONARIES]
     byname = {n: qs for n, qs in people}
     for n, qs in QUOTES_ADD.items():
         new = [f'“{t}” - {a}' for t, a in qs]
