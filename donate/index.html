@@ -16,11 +16,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.ico?v=12092136" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=12092136">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=12092136">
+<link rel="icon" href="/favicon.ico?v=12101257" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png?v=12101257">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png?v=12101257">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=12092136">
+<link rel="stylesheet" href="/assets/site.css?v=12101257">
+<script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body>
@@ -30,7 +31,7 @@
 <nav class="nav" id="mainnav" aria-label="Main"><a href="/about/">About</a><a href="/books/">Books</a><a href="/missionspulse/">Podcast</a><a href="/blog/">Blog</a><a href="/resources/">Resources</a><a href="https://withinreachglobal.org" target="_blank" rel="noopener">Within Reach Global</a><a class="cta" href="/donate/">Give</a></nav>
 </div></header>
 <main>
-<section class="phead dark"><div class="wrap aboutgrid"><div><p class="eyebrow">Partner with the Joannes family</p><h1>A family on mission, serving the unreached for 30 years.</h1>
+<section class="phead dark"><div class="wrap aboutgrid"><div><p class="eyebrow">Partner with the Joannes family</p><h1>A family on mission, serving the unreached for <span class="hl">30 years</span>.</h1>
 <p class="lede">David and Lorna are the founders of Within Reach Global and full-time missionaries in Chiang Mai, Thailand, with their two daughters. For three decades they have planted churches, discipled leaders, and built a movement that keeps multiplying.</p>
 <div class="btns"><a class="btn" href="#give">Become a monthly partner</a><a class="btn ghost" href="#other">Other ways to give</a></div></div><img src="/assets/donate/photo-41.jpg" alt="David and Lorna Joannes with their two daughters"></div></section>
 <div class="strip"><img src="/assets/donate/photo-21.jpg" alt="David preaching with a Thai interpreter" loading="lazy"><img src="/assets/donate/photo-31.jpg" alt="David with a child in a village" loading="lazy"><img src="/assets/donate/photo61.jpg" alt="Lorna with a grandmother and child" loading="lazy"></div>
@@ -60,7 +61,17 @@
 </div>
 </footer>
 <script>(function(){var b=document.querySelector('.burger'),n=document.getElementById('mainnav');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')});function c(){n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false')}n.addEventListener('click',function(e){if(e.target.closest('a'))c()});document.addEventListener('click',function(e){if(n.classList.contains('open')&&!e.target.closest('.hdr'))c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();</script>
-<script src="/assets/pulse.js?v=12092136" data-base="" defer></script>
+<script src="/assets/pulse.js?v=12101257" data-base="" defer></script>
+<script>(function(){var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,H=[].slice.call(document.querySelectorAll('.hl')),N=[].slice.call(document.querySelectorAll('.stats b,.q-stats b,[data-count]'));
+function on(e){e.classList.add('on')}
+function count(e){var t=e.textContent.trim(),m=t.match(/^([^\d]*)([\d,]+)(.*)$/);if(!m||R)return;var to=parseInt(m[2].replace(/,/g,''),10),c=m[2].indexOf(',')>-1||to>=10000,d=Math.min(1800,700+to*6),s0=null;if(!to)return;
+function f(n){return c?n.toLocaleString('en-US'):String(n)}
+function st(ts){if(!s0)s0=ts;var k=Math.min(1,(ts-s0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=m[1]+f(v)+m[3];if(k<1)requestAnimationFrame(st)}
+e.style.minWidth=e.offsetWidth+'px';e.textContent=m[1]+'0'+m[3];requestAnimationFrame(st)}
+if(R||!('IntersectionObserver' in window)){H.forEach(on);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);if(x.target.classList.contains('hl'))setTimeout(function(){on(x.target)},150);else count(x.target)}})},{threshold:.6});
+function go(){H.concat(N).forEach(function(e){io.observe(e)})}
+if(document.readyState==='complete')go();else addEventListener('load',go)})();</script>
 <script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/245175322.js"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-7DKQCSWTY2"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-7DKQCSWTY2");</script>
 <script>document.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'){var p=t.closest('.im');if(p)p.classList.add('noimg');t.remove()}},true);</script>
 </body>

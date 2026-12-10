@@ -450,6 +450,7 @@ def page(path, title, body, desc='', image='', home=False, redirect='', head='',
 <link rel="icon" type="image/png" sizes="192x192" href="{B}/assets/icons/icon-192.png?v={VER}">
 <link rel="apple-touch-icon" href="{B}/assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="{B}/assets/site.css?v={VER}">
+<script>document.documentElement.classList.add('js')</script>
 {head}
 </head>
 <body>
@@ -475,6 +476,16 @@ def page(path, title, body, desc='', image='', home=False, redirect='', head='',
 </footer>
 <script>(function(){{var b=document.querySelector('.burger'),n=document.getElementById('mainnav');if(!b||!n)return;b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}});function c(){{n.classList.remove('open');b.classList.remove('open');b.setAttribute('aria-expanded','false')}}n.addEventListener('click',function(e){{if(e.target.closest('a'))c()}});document.addEventListener('click',function(e){{if(n.classList.contains('open')&&!e.target.closest('.hdr'))c()}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')c()}})}})();</script>
 <script src="{B}/assets/pulse.js?v={VER}" data-base="{B}" defer></script>
+<script>(function(){{var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,H=[].slice.call(document.querySelectorAll('.hl')),N=[].slice.call(document.querySelectorAll('.stats b,.q-stats b,[data-count]'));
+function on(e){{e.classList.add('on')}}
+function count(e){{var t=e.textContent.trim(),m=t.match(/^([^\\d]*)([\\d,]+)(.*)$/);if(!m||R)return;var to=parseInt(m[2].replace(/,/g,''),10),c=m[2].indexOf(',')>-1||to>=10000,d=Math.min(1800,700+to*6),s0=null;if(!to)return;
+function f(n){{return c?n.toLocaleString('en-US'):String(n)}}
+function st(ts){{if(!s0)s0=ts;var k=Math.min(1,(ts-s0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=m[1]+f(v)+m[3];if(k<1)requestAnimationFrame(st)}}
+e.style.minWidth=e.offsetWidth+'px';e.textContent=m[1]+'0'+m[3];requestAnimationFrame(st)}}
+if(R||!('IntersectionObserver' in window)){{H.forEach(on);return}}
+var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{io.unobserve(x.target);if(x.target.classList.contains('hl'))setTimeout(function(){{on(x.target)}},150);else count(x.target)}}}})}},{{threshold:.6}});
+function go(){{H.concat(N).forEach(function(e){{io.observe(e)}})}}
+if(document.readyState==='complete')go();else addEventListener('load',go)}})();</script>
 {TRACKING}
 <script>document.addEventListener('error',function(e){{var t=e.target;if(t.tagName==='IMG'){{var p=t.closest('.im');if(p)p.classList.add('noimg');t.remove()}}}},true);</script>
 </body>
@@ -488,9 +499,9 @@ def page(path, title, body, desc='', image='', home=False, redirect='', head='',
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f: f.write(doc)
     if not redirect: WRITTEN.append(path)
 def phead(eyebrow, title, sub='', lede=''):
-    return (f'<section class="phead dark"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{esc(title)}</h1>'
+    return (f'<section class="phead dark"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1>{re.sub(r"\[\[(.+?)\]\]", r"<span class=\"hl\">\1</span>", esc(title))}</h1>'
             + (f'<p class="lede">{lede}</p>' if lede else '') + (f'<p class="meta">{sub}</p>' if sub else '') + '</div></section>')
-CTA = f'''<section class="band"><div class="wrap"><div><p class="eyebrow">David's ministry</p><h2>Help give gospel access to the unreached.</h2><p>Within Reach Global brings the gospel to unreached people groups in the 10/40 Window through compassion ministries, evangelism, discipleship, and church planting.</p></div><a class="btn white" href="{WRG}">Visit withinreachglobal.org ↗</a></div></section>'''
+CTA = f'''<section class="band"><div class="wrap"><div><p class="eyebrow">David's ministry</p><h2>Help give <span class="hl">gospel access</span> to the unreached.</h2><p>Within Reach Global brings the gospel to unreached people groups in the 10/40 Window through compassion ministries, evangelism, discipleship, and church planting.</p></div><a class="btn white" href="{WRG}">Visit withinreachglobal.org ↗</a></div></section>'''
 def sec(inner, cls='', id=''): return f'<section class="sec {cls}"' + (f' id="{id}"' if id else '') + f'><div class="wrap">{inner}</div></section>'
 def shead(eyebrow, title, more='', lede=''):
     return f'<div class="shead"><div><p class="eyebrow">{eyebrow}</p><h2>{title}</h2>' + (f'<p class="lede">{lede}</p>' if lede else '') + f'</div>{more}</div>'
@@ -908,7 +919,7 @@ window.addEventListener('hashchange',function(){route(false)});
 var r=document.getElementById(tm+'-'+td),d=td;for(var k=1;k<4&&!r;k++){r=document.getElementById(tm+'-'+(td-k));if(r)d=td-k}
 if(r){r.classList.add('today');var x=document.getElementById('h-otd'),y=r.querySelector('.h-body i');x.querySelector('.h-otd-date').textContent=M[n.getMonth()]+' '+d+(y?', '+y.textContent:'');x.querySelector('.h-otd-text').textContent=r.querySelector('.h-body p').textContent;x.querySelector('a').href='#'+tm+'-'+d;x.hidden=false}
 route(true)})();</script>""" % json.dumps(MONTHS)
-    return ('<div class="h-page">' + SHARE.split('<script>')[0].replace('class="share"', 'class="share top"') + '<div class="h-intro"><p>God has called simple men and women throughout history to leave a mark of his glory on his storyline, and you are part of it. Here is a look back at what happened in missions history on every day of the year. (<a href="' + B + '/the-most-epic-monster-list-of-missionary-quotes-on-the-internet/" target="_blank" rel="noopener">See the most epic monster list of missionary quotes on the internet.</a>)</p><p><strong>As you read, I pray you find your own role in God’s global mission.</strong></p>'
+    return ('<div class="h-page">' + SHARE.split('<script>')[0].replace('class="share"', 'class="share top"') + '<div class="h-intro"><p>God has called simple men and women throughout history to leave a mark of his glory on his storyline, and you are part of it. Here is a look back at what happened in missions history on every day of the year. (<a href="' + B + '/the-most-epic-monster-list-of-missionary-quotes-on-the-internet/" target="_blank" rel="noopener">See the most epic monster list of missionary quotes on the internet.</a>)</p><p><strong>As you read, I pray you find <span class="hl">your own role in God’s global mission</span>.</strong></p>'
             '<p class="soft-t"><em>“All the days ordained for me were written in your book before one of them came to be.”</em> Psalm 139:16</p></div>'
             '<div id="h-otd" class="h-otd" hidden><p class="eyebrow">On this day in missions history</p><h2 class="h-otd-date"></h2><p class="h-otd-text"></p><a class="btn" href="#">See it in the month →</a></div>'
             f'<h2 class="h-pick" id="h-pick">Pick a month</h2><div class="h-months" id="h-bar">{tabs}</div>{secs}{HIST_CREDIT}{SHARE}</div>{js}<script src="{B}/assets/hmapctl.js?v={VER}" data-base="{B}" data-v="{VER}" defer></script>')
@@ -976,7 +987,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.q-copy');
 var h=decodeURIComponent(location.hash.slice(1));if(h&&!document.getElementById(h)){var m=P.filter(function(p){return p.id.toLowerCase()==h.toLowerCase()})[0];if(m)m.scrollIntoView()}
 var t=document.getElementById('qtop');window.addEventListener('scroll',function(){t.classList.toggle('on',window.scrollY>900)},{passive:true});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();
 </script>"""
-    return (f'<div class="q-page">{SHARE.split('<script>')[0].replace('class="share"', 'class="share top"')}<div class="q-intro prose">{"".join(f"<p>{x}</p>" for x in intro)}<p><strong>As you read, I pray you find your own role in God’s global mission.</strong></p></div>'
+    return (f'<div class="q-page">{SHARE.split('<script>')[0].replace('class="share"', 'class="share top"')}<div class="q-intro prose">{"".join(f"<p>{x}</p>" for x in intro)}<p><strong>As you read, I pray you find <span class="hl">your own role in God’s global mission</span>.</strong></p></div>'
             f'<p class="q-stats"><b>{nq}</b> quotes<span>·</span><b>{len(people)}</b> voices<span>·</span>A to Z</p>'
             f'<div class="q-tools"><input id="qq" class="search" type="search" placeholder="Search a name or a word, like Carey or prayer" aria-label="Search the quotes"><nav class="q-az" aria-label="Jump to a letter">{az}</nav></div>'
             f'<p id="qqc" class="fine" aria-live="polite"></p>'
@@ -1233,7 +1244,7 @@ venmo = extra(H + 'venmo_qrcode-joannes.jpg', 'donate/venmo-qr.jpg'); zelle = ex
 WHY = [('Lead and shepherd', 'Frees them to lead a growing team across Thailand and Southeast Asia.'), ('Stay on the ground', 'Sustains the relationships, language, and trust that 30 years on the field have built.'),
        ('Cast vision', 'Fuels new outreach, including new church plants and emerging leaders.'), ('Strengthen the foundation', 'Supports the ministry base, including the Chiang Mai House of Prayer and the Access Campaign.'),
        ('Mentor the next generation', 'Invests in indigenous missionaries who will carry the work forward.')]
-donate = f'''<section class="phead dark"><div class="wrap aboutgrid"><div><p class="eyebrow">Partner with the Joannes family</p><h1>A family on mission, serving the unreached for 30 years.</h1>
+donate = f'''<section class="phead dark"><div class="wrap aboutgrid"><div><p class="eyebrow">Partner with the Joannes family</p><h1>A family on mission, serving the unreached for <span class="hl">30 years</span>.</h1>
 <p class="lede">David and Lorna are the founders of Within Reach Global and full-time missionaries in Chiang Mai, Thailand, with their two daughters. For three decades they have planted churches, discipled leaders, and built a movement that keeps multiplying.</p>
 <div class="btns"><a class="btn" href="#give">Become a monthly partner</a><a class="btn ghost" href="#other">Other ways to give</a></div></div><img src="{fam}" alt="David and Lorna Joannes with their two daughters"></div></section>
 <div class="strip">{strip}</div>
@@ -1315,7 +1326,7 @@ _mk = book_titles(_mk)
 page('/media/', 'Media Kit', _mk, desc='Media kit for David Joannes: bios, talking points, interview questions, and photos for podcasts and interviews.')
 
 # ---------- resources
-page('/resources/', 'Resources', phead('Resources', 'Tools to find your part in the Great Commission', lede='Free tests, maps, and courses from David and Within Reach Global.')
+page('/resources/', 'Resources', phead('Resources', 'Tools to find [[your part]] in the Great Commission', lede='Free tests, maps, and courses from David and Within Reach Global.')
      + sec(shead('Free tools and stories', 'Start here') + RES_CARDS) + sec(shead('Free online courses', "Go deeper with David's books", lede='Short lessons with quizzes and a certificate of completion.') + COURSE_CARDS, 'soft', 'courses')
      + sec(shead('Reader favorites', 'Two posts worth bookmarking') + FEAT2, '', 'favorites')
      + CTA,
@@ -1356,13 +1367,13 @@ quote = f'<section class="sec"><div class="wrap quote"><blockquote>{clean_inline
 latest = [p for p in POSTS if p.cat[2] != '/blog/missions-pulse-podcast-posts/' and p.path not in FEATURED_FIRST][:3]
 home = f'''<section class="hero dark"><div class="wrap">
 <div class="txt"><p class="eyebrow">Missiologist · Author · Podcaster</p>
-<h1>Every people group deserves access to the gospel.</h1>
+<h1>Every people group deserves <span class="hl">access to the gospel</span>.</h1>
 <p class="lede">David Joannes is the Founder and CEO of Within Reach Global. For three decades he has served in China and Thailand, writing and speaking on the Church's unfinished task among the unreached.</p>
 <div class="btns"><a class="btn" href="{WRG}">Explore Within Reach Global ↗</a><a class="btn ghost" href="{B}/books/">Read David's books</a></div></div>
 <div class="pic"><img src="{portrait}" alt="David Joannes"></div>
 </div></section>
-''' + sec(shead('Books', 'Books to stir the Church toward the unreached', f'<a class="more" href="{B}/books/">All books →</a>') + HOME_SHELF, 'soft', 'books') + f'''
-<section class="sec" id="about"><div class="wrap"><div class="split"><div><p class="eyebrow">About David</p><h2>From Bible smuggler to mission leader.</h2><figure class="smug"><img src="{B}/assets/david-bible-smuggler.jpg" alt="A young David Joannes with stacks of Bibles bound for China" loading="lazy" width="744" height="418"><figcaption>David with Bibles bound for China.</figcaption></figure></div>
+''' + sec(shead('Books', 'Books to stir the Church toward <span class="hl">the unreached</span>', f'<a class="more" href="{B}/books/">All books →</a>') + HOME_SHELF, 'soft', 'books') + f'''
+<section class="sec" id="about"><div class="wrap"><div class="split"><div><p class="eyebrow">About David</p><h2>From <span class="hl">Bible smuggler</span> to mission leader.</h2><figure class="smug"><img src="{B}/assets/david-bible-smuggler.jpg" alt="A young David Joannes with stacks of Bibles bound for China" loading="lazy" width="744" height="418"><figcaption>David with Bibles bound for China.</figcaption></figure></div>
 <div><p class="soft-t">David began his missionary journey by smuggling Bibles into China. After serving for 15 years in Southwest China, he now lives in Chiang Mai, Thailand, with his wife, Lorna, and their two daughters.</p>
 <p class="soft-t">He has been interrogated for his faith over 20 times and has been apprehended by dozens of child soldiers carrying AK-47s. Today he leads Within Reach Global, hosts the Missions Pulse podcast, and writes to help the Church see the unreached.</p>
 <a class="more" href="{B}/about/">Read David's story →</a></div></div>{STATS}</div></section>
@@ -1371,7 +1382,7 @@ home = f'''<section class="hero dark"><div class="wrap">
 <a class="btn white" href="{WRG}">Visit withinreachglobal.org ↗</a></div>
 <div class="rows"><a href="https://prayforthailand.com"><span class="t">Pray</span><span class="s">Pray for Thailand, province by province →</span></a><a href="{WRG}/project-local-missionaries"><span class="t">Give</span><span class="s">Empower indigenous missionaries →</span></a><a href="{WRG}/go"><span class="t">Go</span><span class="s">Apply to serve →</span></a></div></div></section>
 ''' + sec(shead('The podcast', 'Missions Pulse', f'<a class="more" href="{B}/missionspulse/">About the podcast →</a>', 'God at work in the world, and your role in the Great Commission.')
-          + f'<div class="split"><div style="flex:3 1 460px"><div class="embed" style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/zHkcSetJswM" title="Missions Pulse" loading="lazy" allowfullscreen></iframe></div></div><div class="eps" style="flex:2 1 340px"><div data-pulse="ep" data-n="3" style="display:contents">{pulse_list("ep", 3)}</div><a class="more" href="{B}/blog/missions-pulse-podcast-posts/">All <span data-pulse-count>{PULSE["count"]}</span> episodes →</a></div></div>', 'dark', 'podcast') + sec(shead('Free resources', 'Tools to find your part in the Great Commission', f'<a class="more" href="{B}/resources/">All resources →</a>') + HOME_CARDS, 'soft', 'resources') + sec(shead('Blog', 'Essays, devotionals, and stories from the field', f'<a class="more" href="{B}/blog/">Read the blog →</a>') + f'<div class="grid">{"".join(post_card(p) for p in latest)}</div>', '', 'writing') + sec(shead('Reader favorites', 'Two posts worth bookmarking') + FEAT2, 'soft', 'favorites')
+          + f'<div class="split"><div style="flex:3 1 460px"><div class="embed" style="margin:0"><iframe src="https://www.youtube-nocookie.com/embed/zHkcSetJswM" title="Missions Pulse" loading="lazy" allowfullscreen></iframe></div></div><div class="eps" style="flex:2 1 340px"><div data-pulse="ep" data-n="3" style="display:contents">{pulse_list("ep", 3)}</div><a class="more" href="{B}/blog/missions-pulse-podcast-posts/">All <span data-pulse-count>{PULSE["count"]}</span> episodes →</a></div></div>', 'dark', 'podcast') + sec(shead('Free resources', 'Tools to find <span class="hl">your part</span> in the Great Commission', f'<a class="more" href="{B}/resources/">All resources →</a>') + HOME_CARDS, 'soft', 'resources') + sec(shead('Blog', 'Essays, devotionals, and stories from the field', f'<a class="more" href="{B}/blog/">Read the blog →</a>') + f'<div class="grid">{"".join(post_card(p) for p in latest)}</div>', '', 'writing') + sec(shead('Reader favorites', 'Two posts worth bookmarking') + FEAT2, 'soft', 'favorites')
 page('/', 'David Joannes', home, desc='David Joannes is a missiologist, author, podcaster, and the Founder and CEO of Within Reach Global, giving gospel access to unreached people groups in the 10/40 Window.', image=portrait, home=True)
 
 # ---------- extras
