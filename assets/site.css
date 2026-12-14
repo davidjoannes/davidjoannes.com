@@ -667,15 +667,15 @@ html.js .megah .hl.on,.megah .hl.on{background-size:100% .16em}
 @media(max-width:700px){.chip.m-hide{display:none}.megah .ln{white-space:normal}.chip{border-radius:12px}}
 /* five ways */
 .ways-sec h2{margin-bottom:clamp(24px,3vw,36px)}
-.ways{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.ways a{display:flex;flex-direction:column;gap:8px;border-radius:18px;padding:24px 22px;text-decoration:none;min-height:210px;transition:transform .2s ease,box-shadow .2s ease}
-.ways a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,22,34,.14)}
-.ways b{font-family:var(--head);font-weight:700;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em;line-height:1.05}
-.ways span{font-size:15px;line-height:1.5;opacity:.85}
-.ways i{font-style:normal;font-weight:600;font-size:14.5px;margin-top:auto}
-.ways .w1{background:var(--accent);color:#fff}.ways .w2{background:var(--tan);color:#1e2120}.ways .w3{background:var(--green);color:#fff}.ways .w4{background:var(--cream);color:var(--ink)}.ways .w5{background:var(--ink);color:#fff}
-@media(max-width:980px){.ways{grid-template-columns:repeat(2,1fr)}.ways .w5{grid-column:1/-1;min-height:0}}
-@media(max-width:460px){.ways{grid-template-columns:1fr}.ways a{min-height:0}}
+.wayin{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.wayin a{display:flex;flex-direction:column;gap:8px;border-radius:18px;padding:24px 22px;text-decoration:none;min-height:210px;transition:transform .2s ease,box-shadow .2s ease}
+.wayin a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,22,34,.14)}
+.wayin b{font-family:var(--head);font-weight:700;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em;line-height:1.05}
+.wayin span{font-size:15px;line-height:1.5;opacity:.85}
+.wayin i{font-style:normal;font-weight:600;font-size:14.5px;margin-top:auto}
+.wayin .w1{background:var(--accent);color:#fff}.wayin .w2{background:var(--tan);color:#1e2120}.wayin .w3{background:var(--green);color:#fff}.wayin .w4{background:var(--cream);color:var(--ink)}.wayin .w5{background:var(--ink);color:#fff}
+@media(max-width:980px){.wayin{grid-template-columns:repeat(2,1fr)}.wayin .w5{grid-column:1/-1;min-height:0}}
+@media(max-width:460px){.wayin{grid-template-columns:1fr}.wayin a{min-height:0}}
 /* boxed stats */
 .stats.boxed{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;border-top:0;padding-top:0}
 .stats.boxed>div{border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
@@ -732,3 +732,22 @@ html.js .thai.on .pd{opacity:1}
 .thsrc{margin:24px 0 0;font-size:12.5px;color:rgba(255,255,255,.5);max-width:60em}.thsrc a{color:inherit}
 @media(max-width:900px){.thgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html.js .thai .arcs,html.js .thai .pd{opacity:1;transition:none}.sb i{width:var(--w);transition:none}}
+
+.ftr .brand,.fabout .brand{color:#fff}
+/* donate desktop polish */
+#give .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(32px,5vw,72px);align-items:start}
+.gside{position:sticky;top:96px}
+.gside .gimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:26px 0 22px;display:block}
+.gpts{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
+.gpts li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:var(--text)}
+.gpts li:before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;margin-top:2px}
+.dbox{border-radius:18px;overflow:hidden}
+#other .tiles.ways{grid-template-columns:repeat(3,1fr);gap:16px}
+#other .tile{border-radius:18px;display:flex;flex-direction:column}
+#other .tile img{margin-top:auto;width:100%;max-width:220px;align-self:center;border:0;border-radius:12px}
+#daughters .tiles.kids{grid-template-columns:repeat(2,minmax(0,320px));gap:16px}
+#daughters .tile{border-radius:18px}
+#daughters .tile img{max-width:240px;width:100%}
+.strip img{border-radius:0}
+@media(max-width:900px){#give .split{grid-template-columns:1fr}.gside{position:static}.gside .gimg{display:none}}
+@media(max-width:700px){#other .tiles.ways{grid-template-columns:1fr}}

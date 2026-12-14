@@ -564,7 +564,7 @@ RES = [('Spiritual Gifts Test', 'Discover how God has wired you to serve.', 'Tak
        ('Gospel Access Score', 'See how much access to the gospel you have had, and who has none.', 'Get your score ↗', WRG + '/gospel-access-score'),
        ('Pray for Thailand', 'An interactive prayer map of all 77 provinces.', 'Open the map ↗', 'https://prayforthailand.com')]
 def chip(img, alt, w, cls=''): return f'<span class="chip{(" " + cls) if cls else ""}" role="img" aria-label="{alt}" style="background-image:url({B}/assets/share/{img});width:{w}em"></span>'
-WAYS = (f'''<div class="ways"><a class="w1" href="{B}/donate/"><b>Give</b><span>Support the Joannes family on the field.</span><i>Give →</i></a>'''
+WAYS = (f'''<div class="wayin"><a class="w1" href="{B}/donate/"><b>Give</b><span>Support the Joannes family on the field.</span><i>Give →</i></a>'''
         f'''<a class="w2" href="{B}/donate/#give"><b>Partner</b><span>Join the team that sends us, every month.</span><i>Become a partner →</i></a>'''
         f'''<a class="w3" href="{WRG}/trips"><b>Go</b><span>Serve among the unreached on a mission trip.</span><i>See trips ↗</i></a>'''
         f'''<a class="w4" href="{B}/books/"><b>Read</b><span>Books to stir the Church toward the unreached.</span><i>Read the books →</i></a>'''
@@ -1254,8 +1254,10 @@ donate = f'''<section class="phead dark"><div class="wrap aboutgrid"><div><p cla
 <p class="lede">David and Lorna are the founders of Within Reach Global and full-time missionaries in Chiang Mai, Thailand, with their two daughters. For three decades they have planted churches, discipled leaders, and built a movement that keeps multiplying.</p>
 <div class="btns"><a class="btn" href="#give">Become a monthly partner</a><a class="btn ghost" href="#other">Other ways to give</a></div></div><img src="{fam}" alt="David and Lorna Joannes with their two daughters"></div></section>
 <div class="strip">{strip}</div>
-''' + sec(f'<p class="eyebrow">The impact</p><h2>Why partner with David and Lorna.</h2><div class="whygrid">{"".join(f"<div><i>{n:02d}</i><b>{a}</b><span>{b}</span></div>" for n, (a, b) in enumerate(WHY, 1))}</div>') + sec(f'''<div class="split" style="align-items:flex-start"><div><p class="eyebrow">Give</p><h2>Become a monthly financial partner.</h2>
+''' + sec(f'<p class="eyebrow">The impact</p><h2>Why partner with David and Lorna.</h2><div class="whygrid">{"".join(f"<div><i>{n:02d}</i><b>{a}</b><span>{b}</span></div>" for n, (a, b) in enumerate(WHY, 1))}</div>') + sec(f'''<div class="split" style="align-items:flex-start"><div class="gside"><p class="eyebrow">Give</p><h2>Become a monthly financial partner.</h2>
 <p class="soft-t">Your monthly gift keeps David and Lorna on the field among the unreached.</p>
+<img class="gimg" src="{B}/assets/media/david-joannes-field.jpg" alt="David Joannes on the field in Thailand" loading="lazy">
+<ul class="gpts"><li>Monthly partners are the steady base that keeps the Joannes family serving in Thailand.</li><li>Choose a one-time gift or a monthly gift in the form.</li><li>Tax-deductible in the United States, with a receipt by email.</li></ul>
 <p class="fine">Gifts made through this form go to Within Reach Global, Inc., a 501(c)(3) nonprofit (EIN 26-3499455), and are tax-deductible in the United States.</p></div>
 <div class="dbox"><script src="https://donorbox.org/widget.js" paypalExpress="false"></script>
 <iframe src="https://donorbox.org/embed/missionaries-joannes" name="donorbox" title="Donate to the Joannes family" allowpaymentrequest="allowpaymentrequest" seamless="seamless" frameborder="0" scrolling="no" height="900px" width="100%" style="max-width:500px;min-width:250px;max-height:none!important" allow="payment"></iframe></div></div>''', 'soft', 'give') + sec(shead('Other ways to give', 'Prefer another method?', lede='Gifts made by Venmo, Zelle, or bank transfer are not tax-deductible.') + f'''<div class="tiles ways">
