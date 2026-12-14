@@ -1371,13 +1371,89 @@ def ep(p):
 nik = next((d for d in TEST.get('_testimonial', []) if 'ripken' in d['name'].lower()), None)
 quote = f'<section class="sec"><div class="wrap quote"><blockquote>{clean_inline(nik["body"])}</blockquote><div class="by"><b>Nik Ripken</b><span>Author, The Insanity of God</span></div></div></section>' if nik else ''
 latest = [p for p in POSTS if p.cat[2] != '/blog/missions-pulse-podcast-posts/' and p.path not in FEATURED_FIRST][:3]
+# ---------- Why Thailand (home): province data from Pray for Thailand (WRG), outlines from geo/world.json
+def _thai_section():
+    import math
+    W = json.load(open(os.path.join(HERE, 'geo', 'world.json')))
+    sc, tr = W['transform']['scale'], W['transform']['translate']
+    arcs = []
+    for a in W['arcs']:
+        x = y = 0; pts = []
+        for dx, dy in a:
+            x += dx; y += dy; pts.append((x * sc[0] + tr[0], y * sc[1] + tr[1]))
+        arcs.append(pts)
+    L0, L1, B0, B1, K = 92.0, 110.5, 4.6, 26.2, 34.0
+    CS = math.cos(math.radians(15))
+    def P(lon, lat): return ((lon - L0) * K * CS, (B1 - lat) * K)
+    def ring(r):
+        pts = []
+        for i in r:
+            seg = arcs[i] if i >= 0 else arcs[~i][::-1]
+            pts.extend(seg if not pts else seg[1:])
+        return 'M' + 'L'.join('%.1f,%.1f' % P(*p) for p in pts) + 'Z'
+    def path(g):
+        polys = g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]
+        return ''.join(ring(r) for poly in polys for r in poly)
+    geos = {g.get('properties', {}).get('name'): g for g in W['objects']['countries']['geometries']}
+    vw, vh = (L1 - L0) * K * CS, (B1 - B0) * K
+    nb = ''.join(f'<path class="nb" d="{path(geos[n])}"/>' for n in ('China', 'Myanmar', 'Laos', 'Vietnam', 'Cambodia', 'Malaysia') if n in geos)
+    th = f'<path class="th" d="{path(geos["Thailand"])}"/>'
+    labels = [('MYANMAR', 95.6, 20.6), ('LAOS', 102.9, 19.6), ('CAMBODIA', 104.6, 13.4), ('VIETNAM', 106.6, 16.4), ('CHINA', 101.0, 24.9), ('THAILAND', 101.4, 15.8)]
+    lab = ''.join(f'<text class="{"tl" if n == "THAILAND" else "nl"}" x="{P(lo, la)[0]:.0f}" y="{P(lo, la)[1]:.0f}">{n}</text>' for n, lo, la in labels)
+    cm = P(98.98, 18.79)
+    tgt = [(96.1, 21.97), (102.6, 17.97), (104.9, 11.56), (105.85, 21.03), (102.7, 25.04)]
+    arcsvg = ''
+    for lo, la in tgt:
+        x, y = P(lo, la); mx, my = (cm[0] + x) / 2, (cm[1] + y) / 2
+        dx, dy = x - cm[0], y - cm[1]; nx, ny = -dy * .22, dx * .22
+        arcsvg += f'<path class="la" d="M{cm[0]:.1f},{cm[1]:.1f}Q{mx + nx:.1f},{my + ny:.1f} {x:.1f},{y:.1f}"/><circle class="lt" cx="{x:.1f}" cy="{y:.1f}" r="4"/>'
+    rows = [l.split('|') for l in open(os.path.join(HERE, 'thailand-provinces.txt'), encoding='utf-8').read().strip().split('\n')]
+    WRGP = {'Chiang Mai', 'Lamphun', 'Phayao', 'Mae Hong Son'}
+    def col(p):
+        return '#D12B1F' if p < .25 else '#E8593C' if p < .5 else '#F08A5D' if p < 1 else '#F5B97F' if p < 2 else '#F3E3C8'
+    dots = ''
+    for n, pop, att, pct, vil, un, lat, lon in rows:
+        x, y = P(float(lon), float(lat)); r = 2.6 + math.sqrt(int(pop) / 1e6) * 4.2
+        w = n in WRGP
+        dots += (f'<circle class="pd{" w" if w else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{col(float(pct))}" tabindex="0" '
+                 f'data-n="{n}" data-p="{int(pop):,}" data-c="{float(pct):g}" data-u="{int(un):,}" data-v="{int(vil):,}"/>')
+    wl = f'<text class="wl" x="{cm[0] - 18:.0f}" y="{cm[1] - 16:.0f}">Chiang Mai</text>'
+    pop = sum(int(r[1]) for r in rows); att = sum(int(r[2]) for r in rows); v = sum(int(r[4]) for r in rows); u = sum(int(r[5]) for r in rows)
+    unr = sum(float(r[3]) < 2 for r in rows)
+    svg = (f'<svg class="thsvg" viewBox="0 0 {vw:.0f} {vh:.0f}" role="img" aria-label="Map of Thailand\'s 77 provinces by share of people in church, with Chiang Mai linked to Myanmar, Laos, Cambodia, Vietnam, and southern China">'
+           f'{nb}{th}{lab}<g class="arcs">{arcsvg}</g>{dots}<circle class="cmr" cx="{cm[0]:.1f}" cy="{cm[1]:.1f}" r="13"/>{wl}</svg>')
+    legend = ('<div class="thleg"><span>Share of people in church</span>'
+              + ''.join(f'<em><i style="--c:{c}"></i>{t}</em>' for c, t in [('#D12B1F', 'under 0.25%'), ('#E8593C', '0.25–0.5%'), ('#F08A5D', '0.5–1%'), ('#F5B97F', '1–2%'), ('#F3E3C8', '2% or more')])
+              + '<em><b class="ring"></b>Within Reach Global provinces</em></div>')
+    sea = [('Thailand', .7), ('Cambodia', 1.4), ('Vietnam', 2.2), ('Laos', 2.5), ('Indonesia', 3.4), ('Malaysia', 3.6), ('Myanmar', 5.3), ('Philippines', 11.3)]
+    bars = ''.join(f'<div class="sb{" me" if n == "Thailand" else ""}"><span>{n}</span><i style="--w:{v / 11.3 * 100:.1f}%"></i><b>{v:g}%</b></div>' for n, v in sea)
+    stats = (f'<div class="tstats"><div><b>0.7%</b><span>Evangelical Christian</span></div>'
+             f'<div><b>{unr} of 77</b><span>Provinces with unreached status</span></div>'
+             f'<div><b>{pop - att:,}</b><span>People outside any church</span></div>'
+             f'<div><b>{u:,}</b><span>Villages with no church</span></div>'
+             f'<div><b>{u / v * 100:.1f}%</b><span>Of villages gospel-deprived</span></div></div>')
+    return (f'<section class="sec dark thai" id="why-thailand"><div class="wrap">'
+            f'<div class="shead"><div><p class="eyebrow">Why Thailand</p><h2>{(pop / 1e6):.0f} million people. <span class="hl">Fewer than 1 in 100</span> in church.</h2>'
+            f'<p class="lede">Thailand is one of the least-reached nations in Southeast Asia. Across most of the country, whole villages and districts have no church, no gathering of believers, and no local witness.</p></div></div>'
+            f'<div class="thgrid"><div class="thmap">{svg}<div class="thtip" hidden></div>{legend}</div>'
+            f'<div class="thside">{stats}'
+            f'<h3>A launching stage into the 10/40 Window</h3><p>Thailand’s freedom of religion lets missionaries live, train, and serve openly. From a base in Chiang Mai, workers reach into Myanmar, Laos, Cambodia, Vietnam, and southern China, some of the most closed and least-reached places in the 10/40 Window.</p>'
+            f'<h3>How we’re making an impact</h3><ul class="thul"><li>Within Reach Global moved its headquarters to Chiang Mai in 2013 and serves in Chiang Mai, Lamphun, Phayao, and Mae Hong Son, with deep roots among the Karen people.</li>'
+            f'<li>We train and send indigenous missionaries who know the language and culture and stay for the long haul.</li>'
+            f'<li>Campus outreach reaches university students who carry the gospel home to provinces across Thailand.</li>'
+            f'<li>111,500+ gospel encounters, 85 churches planted, and 11 outreach centers since 1997.</li></ul>'
+            f'<div class="btns"><a class="btn" href="{B}/donate/">Give</a><a class="btn ghost" href="https://prayforthailand.com">Pray with the map ↗</a></div></div></div>'
+            f'<div class="seabars"><p class="eyebrow">Evangelical share · Southeast Asia</p>{bars}</div>'
+            f'<p class="thsrc">Province data: <a href="https://prayforthailand.com">Pray for Thailand</a>, Within Reach Global, from thaichurches.org. A province has unreached status when fewer than 2% of its people are in church, the Joshua Project threshold. Evangelical share by country: Joshua Project.</p>'
+            f'</div></section>')
+THAI = _thai_section() + "<script>(function(){var s=document.getElementById('why-thailand');if(!s)return;var t=s.querySelector('.thtip'),m=s.querySelector('.thmap');\nif('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('on');o.disconnect()}},{threshold:.2});o.observe(s)}else s.classList.add('on');\nfunction show(c){var r=m.getBoundingClientRect(),b=c.getBoundingClientRect(),d=c.dataset;t.innerHTML='<b>'+d.n+'</b>'+d.p+' people<br>'+d.c+'% in church<br>'+d.u+' of '+d.v+' villages with no church';t.hidden=false;var x=b.left-r.left+b.width/2,y=b.top-r.top;t.style.left=Math.max(6,Math.min(x-90,r.width-200))+'px';t.style.top=Math.max(6,y-t.offsetHeight-10)+'px'}\ns.querySelectorAll('.pd').forEach(function(c){c.addEventListener('mouseenter',function(){show(c)});c.addEventListener('focus',function(){show(c)});c.addEventListener('click',function(){show(c)});c.addEventListener('mouseleave',function(){t.hidden=true});c.addEventListener('blur',function(){t.hidden=true})})})();</script>"
 home = f'''<section class="hero mega"><div class="wrap">
 <p class="eyebrow">David Joannes · Chiang Mai, Thailand</p>
 <h1 class="megah"><span class="ln">Giving {chip('chip-david.jpg', 'David Joannes', 1.5)}</span><span class="ln">gospel access {chip('chip-field.jpg', 'David with a child in a village', 2.2, 'm-hide')}</span><span class="ln">{chip('chip-preach.jpg', 'David preaching with a Thai pastor', 1.5, 'm-hide')} to <span class="hl">unreached</span></span><span class="ln">communities. {chip('chip-lorna.jpg', 'Lorna Joannes with a child and her grandmother', 2, 'm-hide')}</span></h1>
 <div class="herobot"><p class="lede">David Joannes is the Founder and CEO of Within Reach Global. For three decades he has served in China and Thailand, writing and speaking on the Church's unfinished task among the unreached.</p>
 <div class="btns"><a class="btn" href="{B}/donate/">Give</a><a class="btn ghost" href="{B}/books/">Read David's books</a></div></div>
 </div></section>
-<section class="sec ways-sec"><div class="wrap"><p class="eyebrow">Five ways in</p><h2>Find your part in the mission.</h2>{WAYS}</div></section>
+''' + THAI + f'''<section class="sec ways-sec"><div class="wrap"><p class="eyebrow">Five ways in</p><h2>Find your part in the mission.</h2>{WAYS}</div></section>
 ''' + sec(shead('Books', 'Books to stir the Church toward <span class="hl">the unreached</span>', f'<a class="more" href="{B}/books/">All books →</a>') + HOME_SHELF, 'soft', 'books') + f'''
 <section class="sec" id="about"><div class="wrap"><div class="split"><div><p class="eyebrow">About David</p><h2>From <span class="hl">Bible smuggler</span> to mission leader.</h2><figure class="smug"><img src="{B}/assets/david-bible-smuggler.jpg" alt="A young David Joannes with stacks of Bibles bound for China" loading="lazy" width="744" height="418"><figcaption>David with Bibles bound for China.</figcaption></figure></div>
 <div><p class="soft-t">David began his missionary journey by smuggling Bibles into China. After serving for 15 years in Southwest China, he now lives in Chiang Mai, Thailand, with his wife, Lorna, and their two daughters.</p>
