@@ -1428,24 +1428,20 @@ def _thai_section():
               + ''.join(f'<em><i style="--c:{c}"></i>{t}</em>' for c, t in [('#D12B1F', 'under 0.25%'), ('#E8593C', '0.25–0.5%'), ('#F08A5D', '0.5–1%'), ('#F5B97F', '1–2%'), ('#F3E3C8', '2% or more')])
               + '<em><b class="ring"></b>Within Reach Global provinces</em></div>')
     sea = [('Thailand', .7), ('Cambodia', 1.4), ('Vietnam', 2.2), ('Laos', 2.5), ('Indonesia', 3.4), ('Malaysia', 3.6), ('Myanmar', 5.3), ('Philippines', 11.3)]
-    bars = ''.join(f'<div class="sb{" me" if n == "Thailand" else ""}"><span>{n}</span><i style="--w:{v / 11.3 * 100:.1f}%"></i><b>{v:g}%</b></div>' for n, v in sea)
+    bars = ''.join(f'<div class="sb{" me" if n == "Thailand" else ""}"><span>{n}</span><i style="--w:{v / 11.3 * 100:.1f}%"></i><b>{v:g}%</b></div>' for n, v in sea[:6])
     stats = (f'<div class="tstats"><div><b>0.7%</b><span>Evangelical Christian</span></div>'
              f'<div><b>{unr} of 77</b><span>Provinces with unreached status</span></div>'
              f'<div><b>{pop - att:,}</b><span>People outside any church</span></div>'
-             f'<div><b>{u:,}</b><span>Villages with no church</span></div>'
-             f'<div><b>{u / v * 100:.1f}%</b><span>Of villages gospel-deprived</span></div></div>')
+             f'<div><b>{u:,}</b><span>Villages with no church</span></div></div>')
     return (f'<section class="sec dark thai" id="why-thailand"><div class="wrap">'
             f'<div class="shead"><div><p class="eyebrow">Why Thailand</p><h2>{(pop / 1e6):.0f} million people. <span class="hl">Fewer than 1 in 100</span> in church.</h2>'
-            f'<p class="lede">Thailand is one of the least-reached nations in Southeast Asia. Across most of the country, whole villages and districts have no church, no gathering of believers, and no local witness.</p></div></div>'
+            f'<p class="lede">One of the least-reached nations in Southeast Asia.</p></div></div>'
             f'<div class="thgrid"><div class="thmap">{svg}<div class="thtip" hidden></div>{legend}</div>'
             f'<div class="thside">{stats}'
-            f'<h3>A launching stage into the 10/40 Window</h3><p>Thailand’s freedom of religion lets missionaries live, train, and serve openly. From a base in Chiang Mai, workers reach into Myanmar, Laos, Cambodia, Vietnam, and southern China, some of the most closed and least-reached places in the 10/40 Window.</p>'
-            f'<h3>How we’re making an impact</h3><ul class="thul"><li>Within Reach Global moved its headquarters to Chiang Mai in 2013 and serves in Chiang Mai, Lamphun, Phayao, and Mae Hong Son, with deep roots among the Karen people.</li>'
-            f'<li>We train and send indigenous missionaries who know the language and culture and stay for the long haul.</li>'
-            f'<li>Campus outreach reaches university students who carry the gospel home to provinces across Thailand.</li>'
-            f'<li>111,500+ gospel encounters, 85 churches planted, and 11 outreach centers since 1997.</li></ul>'
-            f'<div class="btns"><a class="btn" href="{B}/donate/">Give</a><a class="btn ghost" href="https://prayforthailand.com">Pray with the map ↗</a></div></div></div>'
+            f'<h3>A launching stage into the 10/40 Window</h3><p>Thailand’s religious freedom lets missionaries base here and reach Myanmar, Laos, Cambodia, Vietnam, and southern China.</p>'
+            f'<h3>Our impact</h3><ul class="thul"><li>Headquartered in Chiang Mai since 2013</li><li>Indigenous missionaries among the Karen and beyond</li><li>85 churches planted, 11 outreach centers</li></ul>'
             f'<div class="seabars"><p class="eyebrow">Evangelical share · Southeast Asia</p>{bars}</div>'
+            f'<div class="btns"><a class="btn" href="{B}/donate/">Give</a><a class="btn ghost" href="https://prayforthailand.com">Pray with the map ↗</a></div></div></div>'
             f'<p class="thsrc">Province data: <a href="https://prayforthailand.com">Pray for Thailand</a>, Within Reach Global, from thaichurches.org. A province has unreached status when fewer than 2% of its people are in church, the Joshua Project threshold. Evangelical share by country: Joshua Project.</p>'
             f'</div></section>')
 THAI = _thai_section() + "<script>(function(){var s=document.getElementById('why-thailand');if(!s)return;var t=s.querySelector('.thtip'),m=s.querySelector('.thmap');\nif('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('on');o.disconnect()}},{threshold:.2});o.observe(s)}else s.classList.add('on');\nfunction show(c){var r=m.getBoundingClientRect(),b=c.getBoundingClientRect(),d=c.dataset;t.innerHTML='<b>'+d.n+'</b>'+d.p+' people<br>'+d.c+'% in church<br>'+d.u+' of '+d.v+' villages with no church';t.hidden=false;var x=b.left-r.left+b.width/2,y=b.top-r.top;t.style.left=Math.max(6,Math.min(x-90,r.width-200))+'px';t.style.top=Math.max(6,y-t.offsetHeight-10)+'px'}\ns.querySelectorAll('.pd').forEach(function(c){c.addEventListener('mouseenter',function(){show(c)});c.addEventListener('focus',function(){show(c)});c.addEventListener('click',function(){show(c)});c.addEventListener('mouseleave',function(){t.hidden=true});c.addEventListener('blur',function(){t.hidden=true})})})();</script>"
