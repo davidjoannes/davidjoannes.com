@@ -558,7 +558,7 @@ def pulse_ep(e):
 def pulse_list(kind, n):
     f = pulse_ep if kind == 'ep' else pulse_card
     return ''.join(f(e) for e in PULSE['episodes'][:n])
-STATS = ('''<div class="stats boxed"><div class="s1"><b>30</b><span>Years serving in China and Thailand</span></div><div class="s2"><b>23</b><span>Years married to Lorna</span></div><div class="s3"><b>85</b><span>Churches planted through Within Reach Global</span></div><div class="s4"><b>12</b><span>Book titles</span></div><div class="s5"><b data-pulse-count>PULSECOUNT</b><span>Missions Pulse podcast episodes</span></div></div>'''.replace('PULSECOUNT', str(PULSE['count'])))
+STATS = ('''<div class="stats boxed"><div class="s1"><b>30</b><span>Years serving in China and Thailand</span></div><div class="s2"><b>23</b><span>Years married to Lorna</span></div><div class="s3"><b>85</b><span>Churches planted through Within Reach Global</span></div><div class="s4"><b>12</b><span>Book titles in English &amp; other languages</span></div><div class="s5"><b data-pulse-count>PULSECOUNT</b><span>Missions Pulse podcast episodes</span></div></div>'''.replace('PULSECOUNT', str(PULSE['count'])))
 def tiles(items): return '<div class="tiles">' + ''.join(f'<a class="tile" href="{u}"><h3>{t}</h3><p>{d}</p><span class="go">{g}</span></a>' for t, d, g, u in items) + '</div>'
 RES = [('Spiritual Gifts Test', 'Discover how God has wired you to serve.', 'Take the test ↗', WRG + '/spiritual-gifts-test'),
        ('Gospel Access Score', 'See how much access to the gospel you have had, and who has none.', 'Get your score ↗', WRG + '/gospel-access-score'),
