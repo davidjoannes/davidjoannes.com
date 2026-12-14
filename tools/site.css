@@ -636,7 +636,7 @@ html.js .hl.on{background-size:100% .3em}
 @media (prefers-reduced-motion:reduce){html.js .hl{background-size:100% .3em;transition:none}}
 
 /* Dec 2026 refresh: cream headers, pill buttons, mega hero, boxed stats */
-:root{--cream:#E4DED7;--tan:#C9A27E;--green:#3E6650}
+:root{--cream:#DAD1C3;--tan:#BE8F62;--green:#24405F}
 .btn,.btn-s,.nav a.cta,.pill,.search{border-radius:999px}
 .hdr{background:var(--cream);color:var(--ink);border-bottom:1px solid rgba(11,22,34,.08)}
 .brand{color:var(--ink)}
@@ -658,7 +658,7 @@ html.js .hl.on{background-size:100% .3em}
 .hero.mega .wrap{display:block;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(40px,5vw,72px)}
 .hero .megah{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(38px,7.4vw,102px);line-height:.98;letter-spacing:-.035em;color:var(--ink);margin:0}
 .megah .ln{display:block;white-space:nowrap}
-.chip{display:inline-block;height:.74em;border-radius:18px;background-size:cover;background-position:center;vertical-align:-.02em;margin:0 .06em;box-shadow:0 6px 16px rgba(11,22,34,.14)}
+.chip{display:inline-block;height:.74em;border-radius:14px;background-size:cover;background-position:center;vertical-align:-.02em;margin:0 .06em;box-shadow:0 6px 16px rgba(11,22,34,.14)}
 .megah .hl{background-image:linear-gradient(rgba(209,43,31,.85),rgba(209,43,31,.85));background-size:0% .16em;background-position:0 92%}
 html.js .megah .hl.on,.megah .hl.on{background-size:100% .16em}
 .herobot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;border-top:1.5px solid rgba(11,22,34,.25);margin-top:clamp(28px,4vw,44px);padding-top:clamp(22px,3vw,32px)}
@@ -668,7 +668,7 @@ html.js .megah .hl.on,.megah .hl.on{background-size:100% .16em}
 /* five ways */
 .ways-sec h2{margin-bottom:clamp(24px,3vw,36px)}
 .wayin{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.wayin a{display:flex;flex-direction:column;gap:8px;border-radius:18px;padding:24px 22px;text-decoration:none;min-height:210px;transition:transform .2s ease,box-shadow .2s ease}
+.wayin a{display:flex;flex-direction:column;gap:8px;border-radius:14px;padding:24px 22px;text-decoration:none;min-height:210px;transition:transform .2s ease,box-shadow .2s ease}
 .wayin a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,22,34,.14)}
 .wayin b{font-family:var(--head);font-weight:700;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em;line-height:1.05}
 .wayin span{font-size:15px;line-height:1.5;opacity:.85}
@@ -678,7 +678,7 @@ html.js .megah .hl.on,.megah .hl.on{background-size:100% .16em}
 @media(max-width:460px){.wayin{grid-template-columns:1fr}.wayin a{min-height:0}}
 /* boxed stats */
 .stats.boxed{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;border-top:0;padding-top:0}
-.stats.boxed>div{border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.stats.boxed>div{border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
 .stats.boxed b{font-weight:700;font-size:clamp(44px,4.6vw,64px);line-height:1;color:inherit}
 .stats.boxed span{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.35;color:inherit;opacity:.9;margin-top:18px}
 .stats.boxed .s1{background:var(--cream);color:var(--ink)}.stats.boxed .s2{background:var(--tan);color:#1e2120}.stats.boxed .s3{background:var(--green);color:#fff}.stats.boxed .s4{background:var(--ink);color:#fff}.stats.boxed .s5{background:var(--accent);color:#fff}
@@ -767,3 +767,5 @@ html.js .thai.on .pd{opacity:1}
 .thai .sb i{height:6px}
 .thai .thside .btns{margin-top:20px}
 .thai .thsrc{margin-top:18px;font-size:11.5px}
+
+.hero.mega,.phead.dark,.hdr{background:var(--cream)}
