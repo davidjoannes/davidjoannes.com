@@ -769,3 +769,8 @@ html.js .thai.on .pd{opacity:1}
 .thai .thsrc{margin-top:18px;font-size:11.5px}
 
 .hero.mega,.phead.dark,.hdr{background:var(--cream)}
+/* ghost buttons: dark text on light backgrounds, white on dark ones */
+.btn.ghost{color:var(--ink)!important;border-color:rgba(11,22,34,.5)}
+.btn.ghost:hover{background:var(--ink);color:#fff!important;border-color:var(--ink)}
+.dark:not(.phead):not(.hero) .btn.ghost,.red .btn.ghost,.thai .btn.ghost,.ftr .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.6)}
+.dark:not(.phead):not(.hero) .btn.ghost:hover,.red .btn.ghost:hover,.thai .btn.ghost:hover{background:#fff;color:var(--ink)!important}
