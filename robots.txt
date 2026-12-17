@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /executivedashboard/
 Sitemap: https://davidjoannes.com/sitemap.xml
